@@ -1,0 +1,13 @@
+{
+  "name": "study-english-flashcards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@vercel/functions": "^3.12.0"
+  }
+}

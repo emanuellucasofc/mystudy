@@ -111,9 +111,45 @@
   .end p{color:var(--muted)}
   .end .row{justify-content:center;margin-top:24px}
   .hidden{display:none!important}
+
+  /* AI PRACTICE */
+  .ai-box{max-width:620px;margin:26px auto 0;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:18px 20px;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+  .ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .ai-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--gold2)}
+  .ai-badge{font-size:11.5px;font-weight:500;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:999px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ai-clear{background:transparent;color:var(--muted);font-size:12px;padding:4px 9px;border-radius:8px;border:1px solid transparent;transition:.2s}
+  .ai-clear:hover{color:var(--text);border-color:var(--line);background:var(--card2)}
+  .ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .ai-chip{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:500;transition:.2s}
+  .ai-chip:hover:not(:disabled){border-color:var(--gold);color:var(--gold2);background:rgba(232,184,107,.10)}
+  .ai-chip:disabled{opacity:.5;cursor:not-allowed}
+  .ai-msgs{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;padding-right:4px;margin-bottom:14px}
+  .ai-empty{background:rgba(255,255,255,.02);border:1px dashed var(--line);border-radius:14px;padding:14px;color:var(--muted);font-size:13px;line-height:1.55;text-align:center}
+  .ai-empty b{color:var(--gold2);font-weight:600}
+  .ai-msg{padding:12px 15px;border-radius:16px;font-size:14px;line-height:1.6;max-width:92%;word-wrap:break-word;animation:fade .2s ease}
+  .ai-msg.user{align-self:flex-end;background:rgba(232,184,107,.13);border:1px solid rgba(232,184,107,.35);color:var(--text);border-bottom-right-radius:5px}
+  .ai-msg.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line);color:var(--text);border-bottom-left-radius:5px}
+  .ai-msg.err{align-self:stretch;max-width:100%;background:rgba(255,133,119,.10);border:1px solid rgba(255,133,119,.38);color:#ffb4ab;font-size:13px}
+  .ai-msg strong{color:var(--gold2);font-weight:600}
+  .ai-msg code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-family:inherit;color:var(--gold2);font-size:13.5px}
+  .ai-dots{display:inline-flex;gap:5px;align-items:center;color:var(--muted);font-size:13px}
+  .ai-dots i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;animation:blink 1.2s infinite ease-in-out}
+  .ai-dots i:nth-child(2){animation-delay:.2s}
+  .ai-dots i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.25;transform:scale(.85)}40%{opacity:1;transform:scale(1.1)}}
+  .ai-form{display:flex;gap:8px;align-items:flex-end}
+  .ai-form textarea{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:14px;color:var(--text);font-family:inherit;font-size:14px;line-height:1.45;padding:11px 14px;resize:none;min-height:44px;max-height:120px;outline:none;transition:border-color .2s,box-shadow .2s}
+  .ai-form textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,184,107,.12)}
+  .ai-form textarea::placeholder{color:var(--muted)}
+  .ai-send{background:linear-gradient(135deg,var(--gold),#d99a45);color:#1a1205;font-weight:700;padding:0 18px;height:44px;border-radius:14px;font-size:13.5px;transition:.2s;flex-shrink:0}
+  .ai-send:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,184,107,.28)}
+  .ai-send:disabled{opacity:.5;cursor:not-allowed}
+
   @media (max-width:560px){
     .brand h1{font-size:32px}.card{height:300px}.word{font-size:36px}.word.small{font-size:26px}.word.xs{font-size:19px}
     .act{font-size:14px;padding:14px 8px}
+    .ai-box{padding:15px}
+    .ai-badge{max-width:170px}
   }
 </style>
 </head>
@@ -166,6 +202,23 @@
       <button class="act know" id="knowBtn">✓ Sei</button>
     </div>
     <p class="keys"><kbd>Espaço</kbd> virar &nbsp; <kbd>1</kbd> estudar &nbsp; <kbd>2</kbd> sei</p>
+
+    <div class="ai-box" id="aiBox">
+      <div class="ai-head">
+        <div class="ai-title"><span>✨ Praticar este card com IA</span><span class="ai-badge" id="aiCardTag"></span></div>
+        <button type="button" class="ai-clear hidden" id="aiClearBtn" title="Limpar conversa deste card">Limpar chat</button>
+      </div>
+      <div class="ai-chips">
+        <button type="button" class="ai-chip" id="aiExBtn">🎯 Pedir exercício</button>
+        <button type="button" class="ai-chip" id="aiCheckBtn">✍️ Testar minha frase</button>
+        <button type="button" class="ai-chip" id="aiExplainBtn">💡 Mais exemplos</button>
+      </div>
+      <div class="ai-msgs" id="aiMsgs"></div>
+      <form class="ai-form" id="aiForm">
+        <textarea id="aiInput" rows="1" maxlength="1500" placeholder="Responda ao exercício ou escreva uma frase em inglês para corrigir..."></textarea>
+        <button type="submit" class="ai-send" id="aiSend">Enviar</button>
+      </form>
+    </div>
   </section>
 
   <!-- END -->
@@ -976,6 +1029,156 @@ function renderCard(){
   $("progBar").style.width = (uniqueTotal ? done.size / uniqueTotal * 100 : 0) + "%";
   $("countTxt").textContent = `${done.size} de ${uniqueTotal} concluídos`;
   $("kTxt").textContent = "✓ " + kCount; $("uTxt").textContent = "📖 " + uCount;
+  renderAiChat(true);
+}
+
+/* ===== PRÁTICA COM IA ===== */
+const aiThreads = {};
+const DEFAULT_AI_PLACEHOLDER = "Responda ao exercício ou escreva uma frase em inglês para corrigir...";
+
+function currentCardInfo(){
+  if (!queue.length || pos >= queue.length) return null;
+  const {sec, i, c} = queue[pos];
+  return {
+    key: keyOf(sec.id, i),
+    sec,
+    c,
+    visibleFront: reverse ? c[1] : c[0]
+  };
+}
+
+function getAiThread(key){
+  if (!aiThreads[key]) aiThreads[key] = { messages: [], interactionId: null, loading: false };
+  return aiThreads[key];
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+}
+
+function formatAiText(s){
+  let h = escapeHtml(s);
+  h = h.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+  h = h.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+  h = h.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
+  return h.replace(/\n/g, "<br>");
+}
+
+function renderAiChat(resetPlaceholder){
+  const info = currentCardInfo();
+  if (!info) return;
+  const thread = getAiThread(info.key);
+  $("aiCardTag").textContent = info.visibleFront;
+  $("aiCardTag").title = info.visibleFront;
+
+  if (resetPlaceholder) {
+    $("aiInput").placeholder = DEFAULT_AI_PLACEHOLDER;
+  }
+
+  const busy = thread.loading;
+  $("aiExBtn").disabled = busy;
+  $("aiCheckBtn").disabled = busy;
+  $("aiExplainBtn").disabled = busy;
+  $("aiSend").disabled = busy;
+  $("aiClearBtn").classList.toggle("hidden", thread.messages.length === 0 || busy);
+
+  const box = $("aiMsgs");
+  box.innerHTML = "";
+
+  if (thread.messages.length === 0 && !busy) {
+    const empty = document.createElement("div");
+    empty.className = "ai-empty";
+    empty.innerHTML = "Clique em <b>🎯 Pedir exercício</b> para treinar este card na prática ou escreva uma frase em inglês abaixo para a IA corrigir.";
+    box.appendChild(empty);
+    return;
+  }
+
+  thread.messages.forEach(m => {
+    const el = document.createElement("div");
+    if (m.role === "user") {
+      el.className = "ai-msg user";
+      el.textContent = m.text;
+    } else if (m.role === "error") {
+      el.className = "ai-msg err";
+      el.textContent = "⚠️ " + m.text;
+    } else {
+      el.className = "ai-msg ai";
+      el.innerHTML = formatAiText(m.text);
+    }
+    box.appendChild(el);
+  });
+
+  if (busy) {
+    const wait = document.createElement("div");
+    wait.className = "ai-msg ai";
+    wait.innerHTML = '<span class="ai-dots"><i></i><i></i><i></i> &nbsp;Analisando...</span>';
+    box.appendChild(wait);
+  }
+
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendAiMessage(action, rawText, displayLabel){
+  const info = currentCardInfo();
+  if (!info) return;
+  const thread = getAiThread(info.key);
+  if (thread.loading) return;
+
+  const historySnapshot = thread.messages
+    .filter(m => m.role === "user" || m.role === "assistant")
+    .slice(-8)
+    .map(m => ({ role: m.role, text: m.text }));
+
+  thread.messages.push({ role: "user", text: displayLabel || rawText });
+  thread.loading = true;
+  renderAiChat(false);
+
+  const { sec, c } = info;
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action,
+        message: rawText,
+        previousInteractionId: thread.interactionId,
+        history: historySnapshot,
+        card: {
+          sectionTitle: sec.title,
+          sectionRule: sec.rule || "",
+          front: c[0],
+          back: c[1],
+          tip: c[2] || "",
+          exampleEn: c[3] || "",
+          examplePt: c[4] || "",
+          direction: reverse ? "PT_TO_EN" : "EN_TO_PT"
+        }
+      })
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.error) {
+      thread.messages.push({
+        role: "error",
+        text: data.error || "Não foi possível falar com a IA agora. Tente novamente."
+      });
+    } else {
+      if (data.interactionId) thread.interactionId = data.interactionId;
+      thread.messages.push({ role: "assistant", text: data.reply || "" });
+    }
+  } catch (err) {
+    thread.messages.push({
+      role: "error",
+      text: "Sem conexão com o servidor de IA (/api/chat). Confira sua internet ou o deploy na Vercel."
+    });
+  } finally {
+    thread.loading = false;
+    const now = currentCardInfo();
+    if (now && now.key === info.key) {
+      renderAiChat(false);
+      $("aiInput").focus({ preventScroll: true });
+    }
+  }
 }
 
 function flip(){ $("card").classList.toggle("flip"); }
@@ -1060,7 +1263,56 @@ $("resetBtn").onclick = () => {
   $("resetBtn").textContent = "↺ Zerar progresso";
   persist(); renderHome();
 };
+$("aiExBtn").onclick = () => {
+  sendAiMessage("exercise", "", "🎯 Me passe um exercício prático sobre este card");
+};
+$("aiExplainBtn").onclick = () => {
+  sendAiMessage("explain", "", "💡 Me dê mais exemplos práticos e dicas sobre este card");
+};
+$("aiCheckBtn").onclick = () => {
+  const inp = $("aiInput");
+  const val = inp.value.trim();
+  if (val) {
+    inp.value = "";
+    inp.style.height = "auto";
+    sendAiMessage("check", val, "✍️ Corrija minha frase: " + val);
+  } else {
+    const info = currentCardInfo();
+    inp.placeholder = info
+      ? `Escreva uma frase em inglês com "${info.c[0]}" e clique em Enviar...`
+      : DEFAULT_AI_PLACEHOLDER;
+    inp.focus();
+  }
+};
+$("aiClearBtn").onclick = () => {
+  const info = currentCardInfo();
+  if (!info) return;
+  aiThreads[info.key] = { messages: [], interactionId: null, loading: false };
+  renderAiChat(true);
+};
+$("aiForm").onsubmit = e => {
+  e.preventDefault();
+  const inp = $("aiInput");
+  const val = inp.value.trim();
+  if (!val) return;
+  inp.value = "";
+  inp.style.height = "auto";
+  sendAiMessage("chat", val, val);
+};
+$("aiInput").addEventListener("input", function(){
+  this.style.height = "auto";
+  this.style.height = Math.min(this.scrollHeight, 120) + "px";
+});
+$("aiInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    $("aiForm").requestSubmit();
+  }
+});
+
 document.addEventListener("keydown", e => {
+  const tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable)) return;
   if ($("overlay").classList.contains("show")) { if (e.key === "Enter" || e.key === " " || e.key === "Escape") { e.preventDefault(); closeStudy(); } return; }
   if ($("study").classList.contains("hidden")) return;
   if (e.key === " ") { e.preventDefault(); flip(); }
